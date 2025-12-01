@@ -3,7 +3,9 @@ import Todo from "@/models/Todo";
 
 export async function GET() {
   await connectDB();
-  const todos = await Todo.find();
+  const todos = await Todo.find()
+  .collation({ locale: "en", numericOrdering: true })
+  .sort({ name: 1 });
   
   return Response.json(todos);
 }
