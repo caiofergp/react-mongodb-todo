@@ -1,4 +1,4 @@
-import mongoose, { InferSchemaType } from "mongoose";
+import mongoose, { InferSchemaType } from 'mongoose';
 
 const TodoSchema = new mongoose.Schema({
   name: String,
@@ -7,4 +7,4 @@ const TodoSchema = new mongoose.Schema({
 
 export type TodoType = InferSchemaType<typeof TodoSchema> & { _id: string };
 
-export default mongoose.models.Todo || mongoose.model("Todo", TodoSchema);
+export default mongoose.models.Todo || mongoose.model('Todo', TodoSchema);

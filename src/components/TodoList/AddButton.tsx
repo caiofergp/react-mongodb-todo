@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useFormStatus } from "react-dom";
+import { useFormStatus } from 'react-dom';
 
 const AddButton = () => {
   const { pending } = useFormStatus();
@@ -11,7 +11,7 @@ const AddButton = () => {
       className="bg-blue-500 text-white rounded-lg p-2 ml-2 cursor-pointer"
       disabled={pending}
     >
-      {pending ? "Adding..." : "Add Todo"}
+      {pending ? 'Adding...' : 'Add Todo'}
     </button>
   );
 };

@@ -1,6 +1,6 @@
-import { fetchTodos } from "./actions";
-import TodoForm from "./TodoForm";
-import TodoItem from "./TodoItem";
+import { fetchTodos } from './actions';
+import TodoForm from './TodoForm';
+import TodoItem from './TodoItem';
 
 export const TodoList = async () => {
   const tasks = await fetchTodos();

@@ -1,11 +1,11 @@
 'use client';
 
-import { TodoType } from "@/models/Todo";
-import { deleteTodo, toggleTodo } from "./actions";
-import { useTransition } from "react";
+import { TodoType } from '@/models/Todo';
+import { deleteTodo, toggleTodo } from './actions';
+import { useTransition } from 'react';
 
 const TodoItem = ({ task }: { task: TodoType }) => {
-    const [isPending, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition();
 
   return (
     <li
@@ -15,15 +15,17 @@ const TodoItem = ({ task }: { task: TodoType }) => {
     >
       <div className="flex gap-1">
         {task.completed && <span>✓</span>}
-        <span className={task.completed ? 'line-through' : ''}>{task.name}</span>
+        <span className={task.completed ? 'line-through' : ''}>
+          {task.name}
+        </span>
       </div>
       <button
-            onClick={() => startTransition(() => deleteTodo(task._id))}
-            className="bg-red-500 text-white px-2 py-1 rounded cursor-pointer"
-            disabled={isPending}
-        >
-            {isPending ? 'Deleting...' : 'Delete'}
-        </button>
+        onClick={() => startTransition(() => deleteTodo(task._id))}
+        className="bg-red-500 text-white px-2 py-1 rounded cursor-pointer"
+        disabled={isPending}
+      >
+        {isPending ? 'Deleting...' : 'Delete'}
+      </button>
     </li>
   );
 };
